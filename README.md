@@ -29,6 +29,43 @@ the archived prototype tests also require ml_dtypes. Source hashes and run
 metadata are saved with the outputs. The full 15-test suite passed locally before
 this initial repository publication.
 
+## Shared frozen models: workflow for Ben and Pranav
+
+**Ben owns FP8; Pranav owns LNS8. Both download and evaluate the same saved
+FP32 model and test data. Do not train separate models for the two formats.**
+
+The agreed next step is to create a new shared digits baseline on RHEL if the
+original checkpoints cannot be recovered. This will be labeled a new experiment,
+not reproduction of the historical model results. No shared model package has
+been generated or uploaded yet.
+
+1. Train once on the designated RHEL host for each training seed, then freeze
+   the model. Start with one seed to validate the pipeline before adding more.
+2. Save a versioned package containing weights, biases, architecture, test
+   inputs and labels, train/test split indices, preprocessing details, seeds,
+   dependency versions, training configuration, and source revision. Include
+   FP32 reference logits/predictions and metrics from the shared evaluator.
+3. Publish the small digits package in this private repository with a SHA-256
+   checksum manifest. Both collaborators download the same package version;
+   there is no need to send separate copies manually.
+4. Verify file checksums before evaluation. Matching hashes confirm identical
+   artifact bytes; record the package version and hashes with every result.
+   Preserve published packages and create a new version for any changes.
+5. Pranav evaluates F=4/F=8 LNS8 with FP32/full-LNS accumulation. Ben evaluates
+   FP8 with FP32/full-FP8 accumulation. Both compare against the shared FP32
+   reference using identical inputs and frozen parameters.
+
+Agree on product rounding, reduction order, bias precision, activation
+quantization, and scaling before comparing outputs. In particular, eight-bit
+LNS products and FP32 products from decoded FP8 operands have different
+intermediate precision even when both use FP32 accumulation. Label this
+explicitly and use a controlled matched-product comparison where appropriate.
+
+Official comparisons run on the same RHEL host and software environment.
+Downloading identical weights does not by itself guarantee identical execution
+across different arithmetic kernels or machines. Fashion-MNIST follows once
+the shared digits pipeline is validated.
+
 ## Earlier audit status — November 24, 2026
 
 As of November 24, 2026, the earlier `lns8_feasibility_tests.zip` prototype has been located and imported unchanged into `baselines/initial_feasibility`. It supports four modes with LNS8 F=4, not the complete seven-mode study. The expanded package and original checkpoints remain missing.
@@ -94,7 +131,6 @@ unchanged. See [implementation and RHEL handoff](docs/LNS8_IMPLEMENTATION.md).
 .venv-audit/bin/python scripts/lns8_stress.py --out results/stress_NEW_RUN
 ```
 
-Both commands reject an existing output directory. The current evidence is local
-macOS development validation: 393,216 exhaustive operator comparisons passed,
-and a five-distribution synthetic study was recorded. Official RHEL/model
-comparisons remain pending.
+Both commands reject an existing output directory. The arithmetic validation and
+five-distribution synthetic study have passed on both macOS and RHEL; see the
+December 1 results above. Frozen-model comparisons remain pending.
