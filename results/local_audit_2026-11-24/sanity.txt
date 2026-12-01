@@ -1,0 +1,7 @@
+E4M3FN vs experimental LNS8, 2048 synthetic dot products each (K=128).
+This is an accuracy check ONLY, not a speed test or model inference test.
+
+signed-near-zero      | reference RMS=0.11278 | RMSE(fp8+fp32)=0.00424 | RMSE(lns8+fp32)=0.00784 | RMSE(full lns8)=0.03589
+ReLU x signed-weight  | reference RMS=0.14282 | RMSE(fp8+fp32)=0.00543 | RMSE(lns8+fp32)=0.01030 | RMSE(full lns8)=0.03568
+70%-sparse            | reference RMS=0.06140 | RMSE(fp8+fp32)=0.00233 | RMSE(lns8+fp32)=0.00445 | RMSE(full lns8)=0.01327
+very-small-values     | reference RMS=0.00111 | RMSE(fp8+fp32)=0.00009 | RMSE(lns8+fp32)=0.00009 | RMSE(full lns8)=0.00035

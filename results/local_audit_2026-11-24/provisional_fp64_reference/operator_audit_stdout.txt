@@ -1,0 +1,201 @@
+{
+  "classification": "LOCAL DEVELOPMENT AUDIT ONLY; not official RHEL results",
+  "source_sha256": {
+    "digits_mlp_compare.py": "e88c83a737867189df5013602adf114c75b966496e498ca293661ebe5c94101a",
+    "fp8_lns8_sanity.py": "5aa2094bd4d24b973210b996ff69883c6966e425f7b360e5f933c2c8e9a6f21a"
+  },
+  "reference_policy": "FP64 real result; nearest log code with ties to even; strict half-min flush; numerical signed zeros equivalent",
+  "operators": {
+    "multiply": {
+      "pairs": 65536,
+      "numerical_code_mismatches": 120,
+      "zero_sign_only_differences": 0,
+      "examples": [
+        {
+          "a_code": 1,
+          "b_code": 59,
+          "a": 1.81458605194507e-05,
+          "b": 0.42044820762685725,
+          "exact_fp64_result": 7.629394531249999e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 1,
+          "b_code": 187,
+          "a": 1.81458605194507e-05,
+          "b": -0.42044820762685725,
+          "exact_fp64_result": -7.629394531249999e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        },
+        {
+          "a_code": 3,
+          "b_code": 57,
+          "a": 2.5662122047537674e-05,
+          "b": 0.29730177875068026,
+          "exact_fp64_result": 7.629394531249999e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 3,
+          "b_code": 185,
+          "a": 2.5662122047537674e-05,
+          "b": -0.29730177875068026,
+          "exact_fp64_result": -7.629394531249999e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        },
+        {
+          "a_code": 5,
+          "b_code": 55,
+          "a": 3.62917210389014e-05,
+          "b": 0.21022410381342863,
+          "exact_fp64_result": 7.629394531249999e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 5,
+          "b_code": 183,
+          "a": 3.62917210389014e-05,
+          "b": -0.21022410381342863,
+          "exact_fp64_result": -7.629394531249999e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        },
+        {
+          "a_code": 7,
+          "b_code": 53,
+          "a": 5.132424409507535e-05,
+          "b": 0.14865088937534013,
+          "exact_fp64_result": 7.629394531249999e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 7,
+          "b_code": 181,
+          "a": 5.132424409507535e-05,
+          "b": -0.14865088937534013,
+          "exact_fp64_result": -7.629394531249999e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        },
+        {
+          "a_code": 9,
+          "b_code": 51,
+          "a": 7.25834420778028e-05,
+          "b": 0.10511205190671431,
+          "exact_fp64_result": 7.629394531249999e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 9,
+          "b_code": 179,
+          "a": 7.25834420778028e-05,
+          "b": -0.10511205190671431,
+          "exact_fp64_result": -7.629394531249999e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        },
+        {
+          "a_code": 11,
+          "b_code": 49,
+          "a": 0.0001026484881901507,
+          "b": 0.07432544468767006,
+          "exact_fp64_result": 7.629394531249999e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 11,
+          "b_code": 177,
+          "a": 0.0001026484881901507,
+          "b": -0.07432544468767006,
+          "exact_fp64_result": -7.629394531249999e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        }
+      ]
+    },
+    "add": {
+      "pairs": 65536,
+      "numerical_code_mismatches": 4,
+      "zero_sign_only_differences": 128,
+      "examples": [
+        {
+          "a_code": 1,
+          "b_code": 131,
+          "a": 1.81458605194507e-05,
+          "b": -2.5662122047537674e-05,
+          "exact_fp64_result": -7.516261528086975e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        },
+        {
+          "a_code": 3,
+          "b_code": 129,
+          "a": 2.5662122047537674e-05,
+          "b": -1.81458605194507e-05,
+          "exact_fp64_result": 7.516261528086975e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 129,
+          "b_code": 3,
+          "a": -1.81458605194507e-05,
+          "b": 2.5662122047537674e-05,
+          "exact_fp64_result": 7.516261528086975e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 131,
+          "b_code": 1,
+          "a": -2.5662122047537674e-05,
+          "b": 1.81458605194507e-05,
+          "exact_fp64_result": -7.516261528086975e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        }
+      ]
+    }
+  },
+  "fp8_1000_converts_to_nan": true
+}

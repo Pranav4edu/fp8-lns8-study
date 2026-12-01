@@ -1,0 +1,13 @@
+test_all_decode_values_against_independent_reference (test_initial_lns8.InitialLNS8Tests.test_all_decode_values_against_independent_reference) ... ok
+test_exact_opposite_sign_cancellation (test_initial_lns8.InitialLNS8Tests.test_exact_opposite_sign_cancellation) ... ok
+test_half_minimum_boundary_both_signs (test_initial_lns8.InitialLNS8Tests.test_half_minimum_boundary_both_signs) ... ok
+test_multiplication_all_pairs_against_reference (test_initial_lns8.InitialLNS8Tests.test_multiplication_all_pairs_against_reference) ... ok
+test_round_trip_every_code_including_signed_zero (test_initial_lns8.InitialLNS8Tests.test_round_trip_every_code_including_signed_zero) ... ok
+test_zero_identity_and_annihilation (test_initial_lns8.InitialLNS8Tests.test_zero_identity_and_annihilation) ... ok
+test_candidate_all_add_pairs (test_initial_lns8.UnderflowCandidateTests.test_candidate_all_add_pairs) ... ok
+test_repeated_subthreshold_cancellation (test_initial_lns8.UnderflowCandidateTests.test_repeated_subthreshold_cancellation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.181s
+
+OK

@@ -1,0 +1,2 @@
+# Recorded LNS8 development dependency; use Python 3.12 for matching setup.
+numpy==2.3.5

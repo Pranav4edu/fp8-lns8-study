@@ -1,0 +1,11 @@
+{
+  "src/lns8_core/__init__.py": "9ba92484667bb1ebb5b6945a886337bafb7501720acabd48fa4a30a826903741",
+  "src/lns8_core/format.py": "ec1351842f0f506757dfa307eba5c7315f2a07e413998f697978ac09a838f157",
+  "src/lns8_core/inference.py": "c559d58a4ea30b27dce21a7284aad8de2f3c92814c9cb66b617d50980e9a25de",
+  "tests/test_lns8_core.py": "207f5b9eb08fc7e37197a1b1d5269fcbe98d1d2dfd6b528a73f649ebdb11cc7e",
+  "tests/lns8_reference.py": "deb2a1bfd101a124297e4237c2b77cfd8bc6dea6ca66977ef91d415cdcaffe7d",
+  "scripts/validate_lns8.py": "3ccf4806841d40e405f73ba3aab899ae38f61c54e7784af75866c9323be4639b",
+  "scripts/lns8_stress.py": "9f6545f3d76df098ca26dd4bf386f003f3636bb178a176d785926ce338cb9118",
+  "requirements-lns8.txt": "979ce6a88d7b241b6c2df64d182e0ba074970ce7f812230311d230c27dd768de",
+  "docs/LNS8_IMPLEMENTATION.md": "c47eddb9ae10c325b74366a85e09107929bdae3cacb85f52baa9e61aa8d483d0"
+}

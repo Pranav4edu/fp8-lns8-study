@@ -1,0 +1,12 @@
+test_all_encoding_boundary_neighbors_and_ties (test_lns8_core.LNS8CoreTests.test_all_encoding_boundary_neighbors_and_ties) ... ok
+test_all_operators_all_pairs_both_formats (test_lns8_core.LNS8CoreTests.test_all_operators_all_pairs_both_formats) ... ok
+test_forward_relu_shape_and_no_mutation (test_lns8_core.LNS8CoreTests.test_forward_relu_shape_and_no_mutation) ... ok
+test_linear_matches_scalar_reference_for_both_accumulators (test_lns8_core.LNS8CoreTests.test_linear_matches_scalar_reference_for_both_accumulators) ... ok
+test_long_accumulations_against_decimal_step_reference (test_lns8_core.LNS8CoreTests.test_long_accumulations_against_decimal_step_reference) ... ok
+test_roundtrip_and_decode_all_codes (test_lns8_core.LNS8CoreTests.test_roundtrip_and_decode_all_codes) ... ok
+test_zero_underflow_saturation_and_nonfinite (test_lns8_core.LNS8CoreTests.test_zero_underflow_saturation_and_nonfinite) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.559s
+
+OK

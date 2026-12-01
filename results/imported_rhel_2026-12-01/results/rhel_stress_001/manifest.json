@@ -1,0 +1,55 @@
+{
+  "purpose": "local numerical stress study; no model accuracy or timing claim",
+  "platform": "Linux-4.18.0-553.184.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "machine": "x86_64",
+  "python": "3.12.15 (main, Oct  5 2026, 11:18:52) [GCC 8.5.0 20210514 (Red Hat 8.5.0-29)]",
+  "numpy": "2.3.5",
+  "seed": 20261128,
+  "vectors": 512,
+  "length": 64,
+  "command": [
+    "scripts/lns8_stress.py",
+    "--out",
+    "results/rhel_stress_001"
+  ],
+  "formats": [
+    {
+      "policy": "lns8-strict-underflow-v1",
+      "fractional_steps": 4,
+      "storage_bits": 8,
+      "minimum_nonzero": 1.52587890625e-05,
+      "maximum": 46340.95001184158,
+      "zero_code": 127,
+      "underflow_threshold": 7.62939453125e-06,
+      "underflow_rule": "strictly below half-minimum; equality retains minimum",
+      "encode_rounding": "nearest log code; ties-to-even at float64 geometric boundaries",
+      "zero_policy": "accept 127 and 255; emit positive zero 127",
+      "nonfinite_policy": "reject",
+      "scaling": "none",
+      "correction_lut_bytes": 762
+    },
+    {
+      "policy": "lns8-strict-underflow-v1",
+      "fractional_steps": 8,
+      "storage_bits": 8,
+      "minimum_nonzero": 0.00390625,
+      "maximum": 215.2694823049509,
+      "zero_code": 127,
+      "underflow_threshold": 0.001953125,
+      "underflow_rule": "strictly below half-minimum; equality retains minimum",
+      "encode_rounding": "nearest log code; ties-to-even at float64 geometric boundaries",
+      "zero_policy": "accept 127 and 255; emit positive zero 127",
+      "nonfinite_policy": "reject",
+      "scaling": "none",
+      "correction_lut_bytes": 762
+    }
+  ],
+  "reference": "FP64 dot product; exact cancellation reference fixed analytically to zero",
+  "metric_note": "normalized RMSE omitted for zero reference; counters exclude accumulation events and are duplicated across accumulator modes",
+  "source_sha256": {
+    "src/lns8_core/inference.py": "c559d58a4ea30b27dce21a7284aad8de2f3c92814c9cb66b617d50980e9a25de",
+    "src/lns8_core/__init__.py": "9ba92484667bb1ebb5b6945a886337bafb7501720acabd48fa4a30a826903741",
+    "src/lns8_core/format.py": "ec1351842f0f506757dfa307eba5c7315f2a07e413998f697978ac09a838f157",
+    "scripts/lns8_stress.py": "9f6545f3d76df098ca26dd4bf386f003f3636bb178a176d785926ce338cb9118"
+  }
+}

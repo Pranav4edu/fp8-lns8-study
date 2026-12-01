@@ -1,0 +1,7 @@
+Frozen classifier: 64 -> 32(ReLU) -> 10; train=1347, test=450; fixed seed
+LNS8: 1 sign + 7-bit quarter-log2 code, code 127 reserved for zero
+Bias: FP32 for the mixed-accumulator paths; quantized in full-LNS8 path
+fp32                test_accuracy= 96.00%  disagreement_vs_fp32=  0.00%  normalized_logit_rmse=0.0000
+fp8-fp32acc         test_accuracy= 95.78%  disagreement_vs_fp32=  1.11%  normalized_logit_rmse=0.0546
+lns8-fp32acc        test_accuracy= 95.11%  disagreement_vs_fp32=  2.00%  normalized_logit_rmse=0.1179
+lns8-lns8acc        test_accuracy= 90.89%  disagreement_vs_fp32=  6.89%  normalized_logit_rmse=0.3279

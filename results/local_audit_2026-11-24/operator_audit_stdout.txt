@@ -1,0 +1,68 @@
+{
+  "classification": "LOCAL DEVELOPMENT AUDIT ONLY; not official RHEL results",
+  "source_sha256": {
+    "digits_mlp_compare.py": "e88c83a737867189df5013602adf114c75b966496e498ca293661ebe5c94101a",
+    "fp8_lns8_sanity.py": "5aa2094bd4d24b973210b996ff69883c6966e425f7b360e5f933c2c8e9a6f21a"
+  },
+  "reference_policy": "Exact exponent for multiplication; FP64 real addition; nearest log code with ties to even; strict half-min flush; numerical signed zeros equivalent",
+  "operators": {
+    "multiply": {
+      "pairs": 65536,
+      "numerical_code_mismatches": 0,
+      "zero_sign_only_differences": 510,
+      "examples": []
+    },
+    "add": {
+      "pairs": 65536,
+      "numerical_code_mismatches": 4,
+      "zero_sign_only_differences": 128,
+      "examples": [
+        {
+          "a_code": 1,
+          "b_code": 131,
+          "a": 1.81458605194507e-05,
+          "b": -2.5662122047537674e-05,
+          "exact_fp64_result": -7.516261528086975e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        },
+        {
+          "a_code": 3,
+          "b_code": 129,
+          "a": 2.5662122047537674e-05,
+          "b": -1.81458605194507e-05,
+          "exact_fp64_result": 7.516261528086975e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 129,
+          "b_code": 3,
+          "a": -1.81458605194507e-05,
+          "b": 2.5662122047537674e-05,
+          "exact_fp64_result": 7.516261528086975e-06,
+          "actual_code": 0,
+          "reference_code": 127,
+          "actual_value": 1.52587890625e-05,
+          "reference_value": 0.0
+        },
+        {
+          "a_code": 131,
+          "b_code": 1,
+          "a": -2.5662122047537674e-05,
+          "b": 1.81458605194507e-05,
+          "exact_fp64_result": -7.516261528086975e-06,
+          "actual_code": 128,
+          "reference_code": 255,
+          "actual_value": -1.52587890625e-05,
+          "reference_value": -0.0
+        }
+      ]
+    }
+  },
+  "fp8_1000_converts_to_nan": true
+}

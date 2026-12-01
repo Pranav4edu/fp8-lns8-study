@@ -1,0 +1,222 @@
+{
+  "array_keys_equal": true,
+  "arrays": {
+    "signed_near_zero_a": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "signed_near_zero_b": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "signed_near_zero_reference": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "signed_near_zero_f4_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "signed_near_zero_f4_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "signed_near_zero_f8_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "signed_near_zero_f8_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "relu_signed_a": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "relu_signed_b": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "relu_signed_reference": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "relu_signed_f4_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "relu_signed_f4_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "relu_signed_f8_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "relu_signed_f8_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "sparse_70_percent_a": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "sparse_70_percent_b": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "sparse_70_percent_reference": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "sparse_70_percent_f4_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "sparse_70_percent_f4_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "sparse_70_percent_f8_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "sparse_70_percent_f8_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "tiny_a": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "tiny_b": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "tiny_reference": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "tiny_f4_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "tiny_f4_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "tiny_f8_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "tiny_f8_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "exact_cancellation_a": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "exact_cancellation_b": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "exact_cancellation_reference": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "exact_cancellation_f4_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "exact_cancellation_f4_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "exact_cancellation_f8_fp32": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "exact_cancellation_f8_lns8": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "rhel_rows": 20,
+  "mac_rows": 20,
+  "csv_field_differences": [],
+  "run_source_hashes_match_local": {
+    "results/rhel_validation_001/validation.json": true,
+    "results/rhel_stress_001/manifest.json": true
+  }
+}

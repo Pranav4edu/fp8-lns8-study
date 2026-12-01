@@ -1,0 +1,12 @@
+{
+  "source_archive_name": "lns8_feasibility_tests.zip",
+  "archive_sha256": "2212b93265094bb75c847190dfe122f6c0bb744f481da610230038a5dff629b8",
+  "import_date": "2026-11-24",
+  "note": "Earlier prototype, not the expanded FP8_LNS8_Study package. Original source retained unchanged; cached bytecode excluded.",
+  "files": {
+    "fp8_lns8_sanity.py": "5aa2094bd4d24b973210b996ff69883c6966e425f7b360e5f933c2c8e9a6f21a",
+    "results.txt": "be57b84e675d1259e6df90d041ec4b71c048e7e62c4967e3bc6e9e049e404e02",
+    "README.md": "f8b7b3e240fbd599055d9dda81bab363af3b629d3ac2062946199aa500348206",
+    "digits_mlp_compare.py": "e88c83a737867189df5013602adf114c75b966496e498ca293661ebe5c94101a"
+  }
+}

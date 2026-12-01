@@ -1,0 +1,67 @@
+{
+  "created_utc": "2026-11-28T20:07:39.494684+00:00",
+  "purpose": "operator validation; not an inference-accuracy or performance benchmark",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "host": "Mac.lan",
+  "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "numpy": "2.3.5",
+  "command": [
+    "scripts/validate_lns8.py",
+    "--out",
+    "results/lns8_validation_2026-11-28"
+  ],
+  "formats": [
+    {
+      "policy": "lns8-strict-underflow-v1",
+      "fractional_steps": 4,
+      "storage_bits": 8,
+      "minimum_nonzero": 1.52587890625e-05,
+      "maximum": 46340.95001184158,
+      "zero_code": 127,
+      "underflow_threshold": 7.62939453125e-06,
+      "underflow_rule": "strictly below half-minimum; equality retains minimum",
+      "encode_rounding": "nearest log code; ties-to-even at float64 geometric boundaries",
+      "zero_policy": "accept 127 and 255; emit positive zero 127",
+      "nonfinite_policy": "reject",
+      "scaling": "none",
+      "correction_lut_bytes": 762
+    },
+    {
+      "policy": "lns8-strict-underflow-v1",
+      "fractional_steps": 8,
+      "storage_bits": 8,
+      "minimum_nonzero": 0.00390625,
+      "maximum": 215.2694823049509,
+      "zero_code": 127,
+      "underflow_threshold": 0.001953125,
+      "underflow_rule": "strictly below half-minimum; equality retains minimum",
+      "encode_rounding": "nearest log code; ties-to-even at float64 geometric boundaries",
+      "zero_policy": "accept 127 and 255; emit positive zero 127",
+      "nonfinite_policy": "reject",
+      "scaling": "none",
+      "correction_lut_bytes": 762
+    }
+  ],
+  "reference": "independent Decimal, precision 80; direct real arithmetic and geometric-boundary search",
+  "tests_run": 7,
+  "success": true,
+  "exhaustive_comparisons_if_passed": {
+    "formats": 2,
+    "operators": [
+      "multiply",
+      "add",
+      "subtract"
+    ],
+    "ordered_pairs_per_operator_per_format": 65536,
+    "total": 393216
+  },
+  "source_sha256": {
+    "src/lns8_core/__init__.py": "9ba92484667bb1ebb5b6945a886337bafb7501720acabd48fa4a30a826903741",
+    "src/lns8_core/format.py": "ec1351842f0f506757dfa307eba5c7315f2a07e413998f697978ac09a838f157",
+    "src/lns8_core/inference.py": "c559d58a4ea30b27dce21a7284aad8de2f3c92814c9cb66b617d50980e9a25de",
+    "tests/test_lns8_core.py": "207f5b9eb08fc7e37197a1b1d5269fcbe98d1d2dfd6b528a73f649ebdb11cc7e",
+    "tests/lns8_reference.py": "deb2a1bfd101a124297e4237c2b77cfd8bc6dea6ca66977ef91d415cdcaffe7d",
+    "scripts/validate_lns8.py": "3ccf4806841d40e405f73ba3aab899ae38f61c54e7784af75866c9323be4639b"
+  }
+}
