@@ -1,0 +1,71 @@
+{
+  "array_keys_equal": true,
+  "arrays": {
+    "test_indices": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "labels": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "fp32_logits": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "fp32_predictions": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f4_fp32acc_logits": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f4_fp32acc_predictions": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f4_fp32acc_example_rmse": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f4_lns8acc_logits": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f4_lns8acc_predictions": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f4_lns8acc_example_rmse": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f8_fp32acc_logits": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f8_fp32acc_predictions": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f8_fp32acc_example_rmse": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f8_lns8acc_logits": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f8_lns8acc_predictions": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "lns8_f8_lns8acc_example_rmse": {
+      "bytes_equal": true,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "metrics_csv_equal": true,
+  "layer_csv_equal": true
+}

@@ -1,136 +1,131 @@
 # FP8 versus LNS8 software feasibility study
 
-Investigators: Pranav Kumsi and Ben. Advisor: Professor William Swartz, University of Texas at Dallas.
+Pranav Kumsi and Ben | Advisor: Professor William Swartz | University of Texas at Dallas
 
-Research question: can experimental LNS8 support useful neural-network inference, and does the complete arithmetic path justify further hardware cost modeling?
+Can experimental LNS8 preserve useful neural-network inference accuracy, and does its complete arithmetic path justify further hardware investigation?
 
-## Current status — December 1, 2026
+**Ownership: Ben = FP8; Pranav = LNS8. Both evaluate identical frozen FP32 weights and test data.** Official comparisons use the shared RHEL host `engnx03a.utdallas.edu`.
 
-LNS8 F=4/F=8 arithmetic and synthetic stress tests have now run on the shared
-RHEL host `engnx03a.utdallas.edu`. Seven LNS8 validation tests passed, covering
-393,216 exhaustive operator comparisons. All 35 saved workload/output arrays
-and all 20 metric rows match the earlier Mac development run exactly.
+## Current milestone — December 1, 2026
 
-See [verified RHEL results](docs/RHEL_RESULTS_2026-12-01.md) and
-[implementation and run instructions](docs/LNS8_IMPLEMENTATION.md).
-Frozen-model comparison with Ben's FP8 pathway remains the next milestone.
+- F=4/F=8 multiplication, addition, and subtraction passed **393,216 exhaustive operator comparisons** on RHEL. Seven current LNS8 test methods passed; the complete local suite has 15 methods including archived-prototype tests.
+- Five synthetic stress distributions were evaluated. All 35 saved arrays and 20 metric rows match the Mac development run exactly.
+- A **new shared digits model** was trained on RHEL, frozen, and evaluated in all four LNS8 modes. Returned artifacts and source hashes were verified. Local replay reproduces all 16 saved inference arrays and both metric files exactly.
+- **Ben's matched FP8 evaluation is the next step.** Additional seeds, Fashion-MNIST, and performance benchmarks remain pending.
 
-### Quick start for the current LNS8 module
+These are software numerical results. They do not measure GPU speed, hardware area, or energy.
 
-```sh
-python3.12 -m venv .venv-lns8
-.venv-lns8/bin/python -m pip install -r requirements-lns8.txt
-.venv-lns8/bin/python scripts/validate_lns8.py --out results/validation_NEW_RUN
-.venv-lns8/bin/python scripts/lns8_stress.py --out results/stress_NEW_RUN
-```
+## Ben: start here
 
-Choose a fresh output directory for each run. These commands require NumPy only;
-the archived prototype tests also require ml_dtypes. Source hashes and run
-metadata are saved with the outputs. The full 15-test suite passed locally before
-this initial repository publication.
+### 1. Get the repository and shared package
 
-## Shared frozen models: workflow for Ben and Pranav
-
-**Ben owns FP8; Pranav owns LNS8. Both download and evaluate the same saved
-FP32 model and test data. Do not train separate models for the two formats.**
-
-The agreed next step is to create a new shared digits baseline on RHEL if the
-original checkpoints cannot be recovered. This will be labeled a new experiment,
-not reproduction of the historical model results. No shared model package has
-been generated or uploaded yet.
-
-1. Train once on the designated RHEL host for each training seed, then freeze
-   the model. Start with one seed to validate the pipeline before adding more.
-2. Save a versioned package containing weights, biases, architecture, test
-   inputs and labels, train/test split indices, preprocessing details, seeds,
-   dependency versions, training configuration, and source revision. Include
-   FP32 reference logits/predictions and metrics from the shared evaluator.
-3. Publish the small digits package in this private repository with a SHA-256
-   checksum manifest. Both collaborators download the same package version;
-   there is no need to send separate copies manually.
-4. Verify file checksums before evaluation. Matching hashes confirm identical
-   artifact bytes; record the package version and hashes with every result.
-   Preserve published packages and create a new version for any changes.
-5. Pranav evaluates F=4/F=8 LNS8 with FP32/full-LNS accumulation. Ben evaluates
-   FP8 with FP32/full-FP8 accumulation. Both compare against the shared FP32
-   reference using identical inputs and frozen parameters.
-
-Agree on product rounding, reduction order, bias precision, activation
-quantization, and scaling before comparing outputs. In particular, eight-bit
-LNS products and FP32 products from decoded FP8 operands have different
-intermediate precision even when both use FP32 accumulation. Label this
-explicitly and use a controlled matched-product comparison where appropriate.
-
-Official comparisons run on the same RHEL host and software environment.
-Downloading identical weights does not by itself guarantee identical execution
-across different arithmetic kernels or machines. Fashion-MNIST follows once
-the shared digits pipeline is validated.
-
-## Earlier audit status — November 24, 2026
-
-As of November 24, 2026, the earlier `lns8_feasibility_tests.zip` prototype has been located and imported unchanged into `baselines/initial_feasibility`. It supports four modes with LNS8 F=4, not the complete seven-mode study. The expanded package and original checkpoints remain missing.
-
-Local macOS development checks now run: eight tests pass, exhaustive F=4 operator comparisons have been recorded, and a separate candidate fixes four signed-addition underflow mismatches against the real-result reference. The original prototype remains unchanged. A local retraining run differs from the historical accuracy table; it is not official RHEL evidence or saved-checkpoint reproduction.
-
-See [initial prototype audit](docs/INITIAL_PROTOTYPE_AUDIT.md), [research progress](RESEARCH_PROGRESS.md), and [baseline audit checklist](docs/BASELINE_AUDIT.md).
-
-### Local development checks
-
-Use Python 3.10+ (the recorded local audit used Python 3.12). Dependencies and raw outputs are recorded under `results/local_audit_2026-11-24/`.
+Clone this private repository using your authenticated GitHub account, or pull its latest `main` if already cloned:
 
 ```sh
-python3.12 -m venv .venv-audit
-.venv-audit/bin/python -m pip install -r results/local_audit_2026-11-24/requirements-lock.txt
-.venv-audit/bin/python -m unittest discover -s tests -v
-.venv-audit/bin/python scripts/audit_initial_lns8.py
+git clone https://github.com/Pranav4edu/fp8-lns8-study.git
+cd fp8-lns8-study
 ```
 
-The audit script's output directory is specific to this development run; use a distinct directory for future official results. Validate the dependency lock on the intended RHEL host before adopting it there.
+The shared package is [digits_seed42_v1.zip](output/transfers/digits_seed42_v1.zip), with an [archive checksum](output/transfers/digits_seed42_v1.zip.sha256). The ZIP is included when you clone/pull. On RHEL, from the repository root:
 
-## Initial experiment
+```sh
+(cd output/transfers && sha256sum -c digits_seed42_v1.zip.sha256)
+unzip -n output/transfers/digits_seed42_v1.zip -d artifacts
+(cd artifacts/digits_seed42_v1 && sha256sum -c SHA256SUMS)
+```
 
-Use the scikit-learn digits classifier, 64 -> 32 -> ReLU -> 10, with 1,347 training samples and 450 test samples. Reproduce training seeds 42, 43, and 44 from the original package. Within each seed, reuse exactly the same frozen weights, split, inputs, and graph across these seven configurations:
+Expect all four internal files to report `OK`. **Use this package directly; do not train a separate FP8 model.**
 
-| Format | Accumulation |
+### 2. Understand the saved model
+
+Architecture: **64 inputs -> 32 hidden units -> ReLU -> 10 logits**. Dataset: scikit-learn's 8x8 handwritten digits, with 1,347 training and 450 test examples. Training seed 42; split seed 20261123.
+
+| File | Contents |
 | --- | --- |
-| FP32 | FP32 |
-| FP8 E4M3FN | FP32 |
-| FP8 E4M3FN | FP8 |
-| Experimental LNS8 F=4 | FP32 |
-| Experimental LNS8 F=4 | LNS8 |
-| Experimental LNS8 F=8 | FP32 |
-| Experimental LNS8 F=8 | LNS8 |
+| `model.npz` | FP32 `w0` (64,32), `b0` (32,), `w1` (32,10), `b1` (10,), and `classes` |
+| `data.npz` | `X_test`, `y_test`, `test_indices`; also training inputs, labels, and indices |
+| `fp32_reference.npz` | Saved `logits`, `predictions`, and `hidden_relu` |
+| `manifest.json` | Training setup, environment, preprocessing, reference policy, accuracy, and warnings |
+| `SHA256SUMS` | Checksums of the four files above |
 
-Retain the baseline FP8 finite-saturation policy at magnitude 448. Experimental LNS8 uses one sign bit and seven magnitude bits: magnitude code 127 represents zero, and codes 0 through 126 decode to magnitude 2^((q-64)/F). Exact rounding, underflow, and operator policies must be recovered from the baseline before implementation changes.
+Load NPZ files with `numpy.load(path, allow_pickle=False)`. **Inputs are already divided by 16; do not normalize them again.** Predict classes using `classes[argmax(logits)]`.
 
-Record accuracy, prediction disagreement, logit and layer errors, underflow and saturation, and runtime. Validate operators separately using reference arithmetic and exhaustive eight-bit code pairs where practical.
+This is a new Adam-trained baseline, not reproduction of the historical L-BFGS model. Training reached 400 iterations with a convergence warning. Native FP32 parameters were checked; we do not claim every optimizer intermediate used FP32. Preserve the warning and manifest when reporting results.
 
-## Sequence and boundaries
+### 3. Reproduce the reference and LNS8 evaluation
 
-1. Preserve and audit the original package; reproduce tests and digits results.
-2. Strengthen numerical tests and isolate operand, product, and accumulator errors.
-3. Extend to Fashion-MNIST (784 -> 128 -> ReLU -> 10) after baseline validation, as requested in the research brief.
-4. Improve C++ operator benchmarks and record raw trials, compiler settings, and environment.
-5. Produce an evidence-based recommendation and identify missing hardware estimates.
-
-Vortex RTL, FPGA synthesis, compiler development, and SimX integration are outside the initial scope. CPU timings cannot establish GPU cycles, silicon area, or energy benefits.
-
-## Baseline handoff
-
-Place `FP8_LNS8_Software_Research_Project.zip` or the extracted `FP8_LNS8_Study` directory in the workspace, including checkpoints and original results. Preserve the archive and raw results when importing. Do not regenerate checkpoints before attempting saved-model reproduction.
-
-## Pranav's LNS8 development module (November 28)
-
-The new `src/lns8_core` module implements F=4/F=8 conversions, multiplication,
-LUT addition/subtraction, and mixed/full accumulation linear/ReLU inference.
-It uses an explicitly versioned numerical policy and leaves the archived prototype
-unchanged. See [implementation and RHEL handoff](docs/LNS8_IMPLEMENTATION.md).
+Use Python 3.12 in a user environment; do not replace RHEL's system Python:
 
 ```sh
-.venv-audit/bin/python scripts/validate_lns8.py --out results/validation_NEW_RUN
-.venv-audit/bin/python scripts/lns8_stress.py --out results/stress_NEW_RUN
+python3.12 -m venv .venv-study
+.venv-study/bin/python -m pip install -r requirements-model.txt
+.venv-study/bin/python scripts/validate_lns8.py --out results/validation_NEW_RUN
+.venv-study/bin/python scripts/evaluate_shared_lns8.py --package artifacts/digits_seed42_v1 --out results/digits_seed42_NEW_RUN
 ```
 
-Both commands reject an existing output directory. The arithmetic validation and
-five-distribution synthetic study have passed on both macOS and RHEL; see the
-December 1 results above. Frozen-model comparisons remain pending.
+Replace `NEW_RUN` with a unique identifier. Existing output directories are rejected. The evaluator checks all package hashes and reproduces the saved FP32 reference before evaluating LNS8; it never trains.
+
+For arithmetic/stress work alone, `requirements-lns8.txt` installs NumPy without the model-training dependencies:
+
+```sh
+.venv-study/bin/python scripts/lns8_stress.py --out results/stress_NEW_RUN
+```
+
+### 4. Add FP8 results under the same contract
+
+Ben owns FP8 E4M3FN operands with FP32 and full-FP8 accumulation. Use the same saved model, inputs, labels, and preprocessing. Document:
+
+- Product rounding and saturation, including the planned FP8 finite limit of 448.
+- Reduction order, accumulator precision, bias precision/order, and activation quantization.
+- Any scaling policy; the current LNS8 runs use no scaling.
+
+The shared FP32 reference uses separate FP32 products and sequential left-to-right FP32 additions, then FP32 bias. ReLU follows the hidden layer. Current LNS8 products are restricted to eight bits before accumulation; FP32 products from decoded FP8 operands have a different intermediate-precision budget. Label this difference and agree on a controlled matched-product comparison.
+
+Report accuracy, disagreement with saved FP32 predictions, logit RMSE/normalized RMSE, and per-layer errors. Record package hashes, source revision/hash, configuration, and host/software environment with each run. See [the current evaluator](scripts/evaluate_shared_lns8.py) for the CSV schema and reference checks.
+
+## Verified model results
+
+All rows use the same frozen seed-42 model and 450 test images. Normalized logit RMSE is a numerical-error ratio, not classification error.
+
+| Mode | Accuracy | Changed predictions vs FP32 | Normalized logit RMSE |
+| --- | ---: | ---: | ---: |
+| FP32 | 96.44% | 0 | 0 |
+| LNS8 F=4 + FP32 accumulation | 96.67% | 6 | 0.072218 |
+| LNS8 F=4 + LNS8 accumulation | 95.56% | 16 | 0.235377 |
+| LNS8 F=8 + FP32 accumulation | 96.44% | 3 | 0.040328 |
+| LNS8 F=8 + LNS8 accumulation | 96.44% | 6 | 0.117611 |
+
+F=8 preserves aggregate FP32 accuracy on this checkpoint while changing some predictions. F=4 mixed precision gets one additional example right; this does not establish superiority. Findings are limited to one seed, one small dataset, and a model with a training convergence warning. No FP8 comparison has been completed for this checkpoint.
+
+## Code, evidence, and documentation
+
+| Location | Purpose |
+| --- | --- |
+| `src/lns8_core/` | Experimental F=4/F=8 conversions, operators, linear layers, and ReLU inference |
+| `scripts/train_shared_digits.py` | New-baseline trainer; saves immutable model/data/reference packages |
+| `scripts/evaluate_shared_lns8.py` | Four-mode LNS8 frozen-model evaluation |
+| `tests/` | Independent Decimal reference, exhaustive tests, and archived-prototype checks |
+| `results/imported_digits_2026-12-01/` | Original RHEL model and inference evidence, imported scripts, and comparison report |
+| `results/digits_seed42_mac_verification_2026-12-01/` | Replay of the frozen RHEL model on the Mac |
+| `results/imported_rhel_2026-12-01/` | RHEL arithmetic/stress evidence and cross-platform comparison |
+| `baselines/initial_feasibility/` | Earlier four-mode F=4 prototype, preserved unchanged with provenance |
+| `output/transfers/` | Shared model ZIP/checksum and earlier arithmetic transfer bundle |
+
+Read [model results and loading details](docs/DIGITS_SEED42_RESULTS.md),
+[training/package specification](docs/SHARED_DIGITS_MODEL.md),
+[LNS8 numerical policies](docs/LNS8_IMPLEMENTATION.md),
+[RHEL stress results](docs/RHEL_RESULTS_2026-12-01.md), and
+[the progress log](RESEARCH_PROGRESS.md).
+The [scope PDF](output/pdf/FP8_LNS8_Project_Scopes_Pranav_Ben.pdf) and
+[historical handoff](docs/COMPLETE_TECHNICAL_HANDOFF.md) describe earlier planning;
+use this README and the dated progress log for current completion status.
+
+## Next experiments and boundaries
+
+1. Ben evaluates FP8 using the published seed-42 package; jointly review matched numerical policies.
+2. Add shared checkpoints for seeds 43 and 44; every checkpoint is evaluated across all seven modes.
+3. Add model quantization/underflow/saturation diagnostics and investigate controlled product precision/scaling experiments.
+4. Extend the validated pipeline to Fashion-MNIST (784 -> 128 -> ReLU -> 10).
+5. Benchmark conversions, multiplication, addition, and complete accumulation paths on the same RHEL host.
+
+Use a new package version for any model change; never overwrite a published checkpoint. Vortex RTL, SimX integration, FPGA synthesis, and compiler development remain outside this initial software study. The older expanded `FP8_LNS8_Study` package and its historical checkpoints have not been recovered; their reported results remain distinct from the new verified baseline above.

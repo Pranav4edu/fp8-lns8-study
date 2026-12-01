@@ -1,0 +1,3 @@
+# Shared model runner; use Python 3.12. Full run versions are in model metadata.
+numpy==2.3.5
+scikit-learn==1.8.0

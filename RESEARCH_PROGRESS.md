@@ -73,3 +73,32 @@ Next: inspect the supplied baseline documentation and code, preserve original ar
 - Confirmed the private remote repository is empty and reviewed the intended file set.
 - All 15 tests passed before publication. Updated README to lead with verified RHEL evidence and portable quick-start commands.
 - Included code, tests, original baseline, reports, shared scope artifacts, and raw validation/stress evidence. Local environments, bytecode, and temporary render files are excluded by `.gitignore`.
+
+## 2026-12-01 — Shared model trainer prepared
+
+- User confirmed scikit-learn 1.8.0 installation and digits shape (1797, 64) on RHEL.
+- Added standalone `scripts/train_shared_digits.py` for a new 64-32-ReLU-10 baseline: Adam, seed 42, fixed stratified split seed 20261123, native FP32 parameter checks, one-thread training limit, and explicitly sequential FP32 inference.
+- Saves model/data/reference NPZ files, split indices, preprocessing, training configuration, convergence warnings, environment metadata, script hash, and SHA256SUMS; rejects an existing destination.
+- A two-iteration local smoke check verified training, artifact writing, and exact saved-checkpoint reload. Its low accuracy and expected convergence warning are plumbing-test outputs only, not research results. Official RHEL training has not run yet.
+- Adam is a deliberate new-baseline choice; the historical prototype used L-BFGS. No historical reproduction claim.
+
+## 2026-12-01 — RHEL model trained; LNS8 evaluator prepared
+
+- User reports shared seed-42 model training completed on RHEL: 1,347 train / 450 test samples; native FP32 parameters; 96.44% FP32 reference accuracy; 400 iterations with a convergence warning. User also reports all four package checksum checks passed. Model artifacts have not yet been downloaded for independent local inspection.
+- Added `scripts/evaluate_shared_lns8.py`: verifies all four artifact checksums, exactly reproduces saved FP32 logits/hidden activations/predictions, then evaluates four F=4/F=8 and FP32/LNS8 accumulation modes without training.
+- Exports aggregate accuracy/disagreement/logit metrics, per-layer errors, per-example errors/predictions, and host/source/package provenance. No timing or quantization-event measurement is claimed.
+- Local end-to-end smoke evaluation passed using the earlier two-iteration fixture. Those low-accuracy fixture outputs are not RHEL model results. Next: transfer evaluator and execute against the frozen RHEL package.
+
+## 2026-12-01 — Frozen model and inference evidence verified
+
+- Received the shared model/results archive. Verified internal package checksums, trainer/evaluator copies, and run source hashes; retained original archive and imported files.
+- Re-evaluated saved checkpoint locally without training. All 16 prediction/logit/error arrays and both metrics CSV files match RHEL byte-for-byte.
+- Confirmed FP32 434/450 correct; F=4 mixed/full 435/430; F=8 mixed/full 434/434. Single-seed findings retain the 400-iteration convergence warning and do not establish superiority over FP8.
+- Prepared `output/transfers/digits_seed42_v1.zip` and its SHA-256 for Ben, with weights, shared data, FP32 reference, manifest, and internal checksums. Added results and exact loading instructions to `docs/DIGITS_SEED42_RESULTS.md`.
+- No remote publication or message to Ben performed in this step.
+
+## 2026-12-01 — Shared model GitHub publication preparation
+
+- User authorized publishing all current work and updating README for Ben.
+- Rewrote README with clone/download/checksum steps, model keys/shapes, preprocessing, exact reference policy, FP8 ownership and reporting contract, verified model metrics, convergence limitation, and next experiments.
+- Included the shared ZIP/checksum, raw returned archive, imported model/results/source snapshots, local replay evidence, trainer/evaluator, and model dependencies. Local environments and temporary smoke fixtures remain ignored.
