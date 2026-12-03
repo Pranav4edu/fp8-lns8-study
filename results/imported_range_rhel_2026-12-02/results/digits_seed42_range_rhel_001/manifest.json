@@ -1,0 +1,35 @@
+{
+  "package_hashes": {
+    "model.npz": "4079628e919741e59ea4d7fd5e9ff90359fe2688b3abaf738db1ea1a27b02352",
+    "data.npz": "381cb01835740671304ba1ff1c23a6ed4274b783bf6792e21958917a4cf22d0a",
+    "fp32_reference.npz": "5ca4e1cc7a781fc00bf7aab542b2de98d0a864b1204849859ad2404473fda9d8",
+    "manifest.json": "80de8b0234bba52fb6904a3c7c4c2edf0ae989dc4668a58d45441723234f5d8a"
+  },
+  "baseline_hashes": {
+    "manifest.json": "25bb9e67cc07efde2287fefbd2f43e79bd7e7f9f2f6e3873178be79067b38fa0",
+    "predictions_and_logits.npz": "4d059b05e6b9e1cffd0f1e105f90399a104e71e453addba4a7727de4b25a09ee"
+  },
+  "logits_byte_identical": true,
+  "predictions_identical": true,
+  "host": "engnx03a.utdallas.edu",
+  "platform": "Linux-4.18.0-553.184.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "python": "3.12.15 (main, Oct  5 2026, 11:18:52) [GCC 8.5.0 20210514 (Red Hat 8.5.0-29)]",
+  "numpy": "2.3.5",
+  "command": [
+    "scripts/diagnose_shared_lns8.py",
+    "--package",
+    "artifacts/digits_seed42_v1",
+    "--baseline",
+    "results/digits_seed42_lns8_001",
+    "--out",
+    "results/digits_seed42_range_rhel_001"
+  ],
+  "source_sha256": {
+    "src/lns8_core/inference.py": "c559d58a4ea30b27dce21a7284aad8de2f3c92814c9cb66b617d50980e9a25de",
+    "src/lns8_core/__init__.py": "9ba92484667bb1ebb5b6945a886337bafb7501720acabd48fa4a30a826903741",
+    "src/lns8_core/diagnostics.py": "100a74c01b481a3b4ca284613f22d4894bd29fb6371b7c7bd890e7b67d63217a",
+    "src/lns8_core/format.py": "ec1351842f0f506757dfa307eba5c7315f2a07e413998f697978ac09a838f157",
+    "scripts/diagnose_shared_lns8.py": "9a714b348be9bd44178a679d69b27e3fdfe839831e2e6fca27734827cf010021"
+  },
+  "definitions": "Counts are events per layer. Operand counts count stored elements once. Products count every use. nonzero_to_zero excludes exact zeros/cancellation. above_maximum counts pre-round magnitude above maximum, not code clipping. Bias and bias_add only for LNS8 accumulation; mixed bias stays FP32. Accumulator sums assessed in float64 from decoded operands. No timing or hardware claims."
+}

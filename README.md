@@ -41,7 +41,7 @@ exactly for each model. See the [three-seed research summary](docs/DIGITS_THREE_
 [aggregate metrics](results/digits_three_seed_summary_2026-12-02/summary.csv), and
 [seed-42 research analysis](docs/RESEARCH_ANALYSIS_2026-12-02.md).
 
-Next: Ben's matched FP8 evaluation and per-layer LNS8 range-event diagnostics.
+Per-layer LNS8 range diagnostics are now verified on RHEL for all three seeds. Next: Ben's matched FP8 evaluation and a control holding bias precision fixed while comparing accumulator precision.
 
 ## Seed-42 milestone — December 1, 2026
 
@@ -161,8 +161,14 @@ use this README and the dated progress log for current completion status.
 
 1. Ben evaluates FP8 using the published seed-42 package; jointly review matched numerical policies.
 2. Complete the seven-mode comparison on the published seeds 42, 43, and 44; the four LNS8 modes are already evaluated for each.
-3. Add model quantization/underflow/saturation diagnostics and investigate controlled product precision/scaling experiments.
+3. Hold bias precision fixed to isolate accumulator precision; range-event diagnostics are complete. Investigate product precision/scaling in separate controlled experiments.
 4. Extend the validated pipeline to Fashion-MNIST (784 -> 128 -> ReLU -> 10).
 5. Benchmark conversions, multiplication, addition, and complete accumulation paths on the same RHEL host.
 
 Use a new package version for any model change; never overwrite a published checkpoint. Vortex RTL, SimX integration, FPGA synthesis, and compiler development remain outside this initial software study. The older expanded `FP8_LNS8_Study` package and its historical checkpoints have not been recovered; their reported results remain distinct from the new verified baseline above.
+
+## Per-layer range diagnostics
+
+The [diagnostic workflow](docs/LNS8_RANGE_DIAGNOSTICS.md) measures operand, product and accumulator range events. All 12 seed/mode combinations preserve logits byte-for-byte on RHEL. All three returned range-event CSVs match local replay exactly; package, baseline, and source hashes are verified. Evidence: `results/imported_range_rhel_2026-12-02/verification.json`. Transfer bundle: `output/transfers/lns8_range_diagnostics_2026-12-02.zip`.
+
+GPU access is being discussed with the advisor; hardware model and rental duration are not yet confirmed. Existing experiments are CPU software simulations, with no measured GPU speed or energy advantage. Any GPU implementation must first reproduce the frozen numerical reference.

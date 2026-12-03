@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "247b3b97d7ad24d3fd1c6b91cfd816d529754c24bb5b5ce541e683a03c483f68",
+  "checks": [
+    {
+      "seed": 42,
+      "host": "engnx03a.utdallas.edu",
+      "range_csv_byte_identical": true,
+      "package_baseline_source_hashes_match": true,
+      "logits_byte_identical": true,
+      "predictions_identical": true
+    },
+    {
+      "seed": 43,
+      "host": "engnx03a.utdallas.edu",
+      "range_csv_byte_identical": true,
+      "package_baseline_source_hashes_match": true,
+      "logits_byte_identical": true,
+      "predictions_identical": true
+    },
+    {
+      "seed": 44,
+      "host": "engnx03a.utdallas.edu",
+      "range_csv_byte_identical": true,
+      "package_baseline_source_hashes_match": true,
+      "logits_byte_identical": true,
+      "predictions_identical": true
+    }
+  ]
+}

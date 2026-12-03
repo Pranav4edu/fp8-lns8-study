@@ -1,0 +1,35 @@
+{
+  "package_hashes": {
+    "model.npz": "3b14b9a73070dd36201f1ba0e68ecf8f93c6aed7a2db528d443484411dee062a",
+    "data.npz": "381cb01835740671304ba1ff1c23a6ed4274b783bf6792e21958917a4cf22d0a",
+    "fp32_reference.npz": "9f8c35f03f1dce44dff0824f0153dabbe8d91981f34b39613d0d89e7d5addee5",
+    "manifest.json": "eb12722a045b19868fcf634395bcecc2443f01173e4a7be4e06146e3b580c0fd"
+  },
+  "baseline_hashes": {
+    "manifest.json": "da1365cc61099258bd7afddddabd0af40b47be7769bef3fe80466b47f62abbc0",
+    "predictions_and_logits.npz": "97cd8b32696ff953ccd31dc0989f8c2823a80a65d2b1022d42b13dbfa4d8155a"
+  },
+  "logits_byte_identical": true,
+  "predictions_identical": true,
+  "host": "PRANAVs-MacBook-Air.local",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "numpy": "2.3.5",
+  "command": [
+    "scripts/diagnose_shared_lns8.py",
+    "--package",
+    "results/imported_seeds43_44_2026-12-02/artifacts/digits_seed43_v1",
+    "--baseline",
+    "results/imported_seeds43_44_2026-12-02/results/digits_seed43_lns8_001",
+    "--out",
+    "results/digits_seed43_range_mac_2026-12-02"
+  ],
+  "source_sha256": {
+    "src/lns8_core/diagnostics.py": "100a74c01b481a3b4ca284613f22d4894bd29fb6371b7c7bd890e7b67d63217a",
+    "src/lns8_core/__init__.py": "9ba92484667bb1ebb5b6945a886337bafb7501720acabd48fa4a30a826903741",
+    "src/lns8_core/format.py": "ec1351842f0f506757dfa307eba5c7315f2a07e413998f697978ac09a838f157",
+    "src/lns8_core/inference.py": "c559d58a4ea30b27dce21a7284aad8de2f3c92814c9cb66b617d50980e9a25de",
+    "scripts/diagnose_shared_lns8.py": "9a714b348be9bd44178a679d69b27e3fdfe839831e2e6fca27734827cf010021"
+  },
+  "definitions": "Counts are events per layer. Operand counts count stored elements once. Products count every use. nonzero_to_zero excludes exact zeros/cancellation. above_maximum counts pre-round magnitude above maximum, not code clipping. Bias and bias_add only for LNS8 accumulation; mixed bias stays FP32. Accumulator sums assessed in float64 from decoded operands. No timing or hardware claims."
+}

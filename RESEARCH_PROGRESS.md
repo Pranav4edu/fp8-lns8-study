@@ -124,3 +124,22 @@ Next: inspect the supplied baseline documentation and code, preserve original ar
 - User authorized pushing the current work to GitHub.
 - Updated README with all three model download/checksum links, aggregate results, limits, and remaining FP8/range-diagnostic tasks.
 - Rechecked seed-43/44 ZIP integrity and internal checksums. Included research analysis scripts, source evidence, replay results, summaries, and shared packages; temporary environments remain excluded.
+
+## 2026-12-02 — Range instrumentation prepared
+
+- Added observational per-layer range counters and checksum-verified diagnostic runner; original arithmetic is unchanged.
+- All 19 tests pass. All 12 local model/mode combinations reproduce official logits byte-for-byte and predictions exactly. Local CSVs and provenance are saved separately from RHEL evidence.
+- No above-maximum events observed; F=8 shows more product underflows. Counts do not isolate rounding or prove causality.
+- Prepared transfer ZIP and documented RHEL commands; official diagnostic runs pending.
+
+## 2026-12-02 — RHEL range diagnostics verified
+
+- Imported the returned diagnostic archive with path/type validation and recorded its SHA-256.
+- Seeds 42/43/44 report unchanged logits and predictions for all four modes on engnx03a.utdallas.edu. All three range-event CSVs match local replay byte-for-byte. Package, baseline and source hashes match; source hashes also match current local files.
+- No above-maximum events observed. More F=8 product underflows coexist with smaller logit errors; counts alone do not identify the cause of accuracy differences.
+- Updated README and range-diagnostic documentation. Next useful control is to hold bias precision fixed while comparing accumulation precision.
+
+## 2026-12-02 — Range-diagnostic publication
+
+- Prepared verified RHEL and local range-event evidence, observer/runner, four diagnostic tests, transfer bundle and updated documentation for GitHub. All 19 tests pass.
+- Corrected README next steps: diagnostics are complete; fixed-bias accumulation control and matched FP8 evaluation remain pending. Potential rented GPU access is unconfirmed.
