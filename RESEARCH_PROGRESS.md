@@ -102,3 +102,25 @@ Next: inspect the supplied baseline documentation and code, preserve original ar
 - User authorized publishing all current work and updating README for Ben.
 - Rewrote README with clone/download/checksum steps, model keys/shapes, preprocessing, exact reference policy, FP8 ownership and reporting contract, verified model metrics, convergence limitation, and next experiments.
 - Included the shared ZIP/checksum, raw returned archive, imported model/results/source snapshots, local replay evidence, trainer/evaluator, and model dependencies. Local environments and temporary smoke fixtures remain ignored.
+
+## 2026-12-02 — Research analysis of frozen-model evidence
+
+- Added and executed a reproducible saved-evidence analysis: package/reference checks, paired corrections/new errors, changed-example indices and FP32 margins, and training loss extraction.
+- F=8 full corrects two FP32 mistakes and introduces two new ones; equal accuracy does not mean identical decisions. F=4 mixed nets one extra correct example.
+- Loss still declines over the last 30 iterations; retained convergence warning. Proposed fixed 400-iteration training budget for seeds 43/44, keeping split and all other settings fixed. No new official training run yet.
+- Documented a further confound: current mixed/full inference changes bias precision as well as accumulator precision. A pure accumulation attribution needs an additional controlled experiment.
+- Saved research interpretation and planned commands in `docs/RESEARCH_ANALYSIS_2026-12-02.md`. No GitHub push in this step.
+
+## 2026-12-02 — Seeds 43/44 verified and three-seed summary
+
+- Imported returned archive with path/type validation; recorded archive SHA-256. Verified package checksums, source hashes, and seed identities; all shared data/split arrays match seed 42.
+- Replayed both frozen models locally with no training. All 16 arrays and both metric CSVs per seed match RHEL exactly.
+- Added reproducible aggregation script and per-seed/summary CSVs. Means: FP32 96.52%, F=4 mixed 96.67%, F=4 full 94.89%, F=8 mixed 96.37%, F=8 full 96.52%. Sample SD and paired differences recorded separately.
+- Retained all three convergence warnings; fixed-split repetitions are not independent test datasets. FP8 and hardware comparisons remain pending.
+- Prepared seed-43/44 model ZIPs and checksums for Ben. Added `docs/DIGITS_THREE_SEED_RESULTS.md`. No GitHub push in this step.
+
+## 2026-12-02 — Three-seed publication preparation
+
+- User authorized pushing the current work to GitHub.
+- Updated README with all three model download/checksum links, aggregate results, limits, and remaining FP8/range-diagnostic tasks.
+- Rechecked seed-43/44 ZIP integrity and internal checksums. Included research analysis scripts, source evidence, replay results, summaries, and shared packages; temporary environments remain excluded.

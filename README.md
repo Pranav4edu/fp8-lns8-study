@@ -6,12 +6,49 @@ Can experimental LNS8 preserve useful neural-network inference accuracy, and doe
 
 **Ownership: Ben = FP8; Pranav = LNS8. Both evaluate identical frozen FP32 weights and test data.** Official comparisons use the shared RHEL host `engnx03a.utdallas.edu`.
 
-## Current milestone — December 1, 2026
+## Latest update — December 2, 2026
+
+All three shared digits checkpoints (seeds **42, 43, 44**) have now been trained
+and evaluated on RHEL. Download the exact packages below for Ben's FP8 comparison:
+
+| Seed | Frozen package | Archive checksum |
+| --- | --- | --- |
+| 42 | [Model ZIP](output/transfers/digits_seed42_v1.zip) | [SHA-256](output/transfers/digits_seed42_v1.zip.sha256) |
+| 43 | [Model ZIP](output/transfers/digits_seed43_v1.zip) | [SHA-256](output/transfers/digits_seed43_v1.zip.sha256) |
+| 44 | [Model ZIP](output/transfers/digits_seed44_v1.zip) | [SHA-256](output/transfers/digits_seed44_v1.zip.sha256) |
+
+All three packages use identical data and split indices. Each model is frozen;
+Ben should evaluate these packages directly rather than retrain. Follow the
+seed-42 instructions below, substituting 43 or 44 in package/output names.
+
+| Mode | Mean accuracy | Sample SD (percentage points) |
+| --- | ---: | ---: |
+| FP32 | 96.52% | 0.13 |
+| LNS8 F=4 + FP32 accumulation | 96.67% | 0.00 |
+| LNS8 F=4 + LNS8 accumulation | 94.89% | 0.80 |
+| LNS8 F=8 + FP32 accumulation | 96.37% | 0.13 |
+| LNS8 F=8 + LNS8 accumulation | 96.52% | 0.34 |
+
+All three training runs reached 400 iterations with convergence warnings.
+Sample SD uses ddof=1; it is not a confidence interval. These are repeated
+models on the same 450 test images, not 1,350 independent test examples.
+The three-seed mean for full F=8 matches FP32, but that does not establish
+identical predictions, superiority over FP8, or hardware benefit.
+
+Package/source hashes were verified, and local replay matches RHEL outputs
+exactly for each model. See the [three-seed research summary](docs/DIGITS_THREE_SEED_RESULTS.md),
+[per-seed metrics](results/digits_three_seed_summary_2026-12-02/per_seed.csv),
+[aggregate metrics](results/digits_three_seed_summary_2026-12-02/summary.csv), and
+[seed-42 research analysis](docs/RESEARCH_ANALYSIS_2026-12-02.md).
+
+Next: Ben's matched FP8 evaluation and per-layer LNS8 range-event diagnostics.
+
+## Seed-42 milestone — December 1, 2026
 
 - F=4/F=8 multiplication, addition, and subtraction passed **393,216 exhaustive operator comparisons** on RHEL. Seven current LNS8 test methods passed; the complete local suite has 15 methods including archived-prototype tests.
 - Five synthetic stress distributions were evaluated. All 35 saved arrays and 20 metric rows match the Mac development run exactly.
 - A **new shared digits model** was trained on RHEL, frozen, and evaluated in all four LNS8 modes. Returned artifacts and source hashes were verified. Local replay reproduces all 16 saved inference arrays and both metric files exactly.
-- **Ben's matched FP8 evaluation is the next step.** Additional seeds, Fashion-MNIST, and performance benchmarks remain pending.
+- **Ben's matched FP8 evaluation is the next step.** Fashion-MNIST and performance benchmarks remain pending; the December 2 update above covers the additional seeds.
 
 These are software numerical results. They do not measure GPU speed, hardware area, or energy.
 
@@ -123,7 +160,7 @@ use this README and the dated progress log for current completion status.
 ## Next experiments and boundaries
 
 1. Ben evaluates FP8 using the published seed-42 package; jointly review matched numerical policies.
-2. Add shared checkpoints for seeds 43 and 44; every checkpoint is evaluated across all seven modes.
+2. Complete the seven-mode comparison on the published seeds 42, 43, and 44; the four LNS8 modes are already evaluated for each.
 3. Add model quantization/underflow/saturation diagnostics and investigate controlled product precision/scaling experiments.
 4. Extend the validated pipeline to Fashion-MNIST (784 -> 128 -> ReLU -> 10).
 5. Benchmark conversions, multiplication, addition, and complete accumulation paths on the same RHEL host.

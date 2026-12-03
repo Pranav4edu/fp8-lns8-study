@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sd_ddof": 1,
+  "scope": "same 450 test images across seeds; training randomness only; not 1350 independent examples",
+  "training_caveat": "all three reached 400 iterations with convergence warnings",
+  "inputs": {
+    "results/imported_digits_2026-12-01/results/digits_seed42_lns8_001/metrics.csv": "58c7da9ba6890861aa33cc996981ad81b74926c3caa699bcf210f9cde3ae5b7c",
+    "results/imported_seeds43_44_2026-12-02/results/digits_seed43_lns8_001/metrics.csv": "fd0490770f85fafc192831c0b8da47d42d0bcd253b276221d71519ce28328ec5",
+    "results/imported_seeds43_44_2026-12-02/results/digits_seed44_lns8_001/metrics.csv": "8ec7a6f4f4c738958867a8c9ea7456ee31a13fba9dcd44fe995e743a03d476ad"
+  },
+  "script_sha256": "f13b26e23c7e07705f4cb61473cb0e4b5764e8eff939bf36f099079345f31773"
+}

@@ -1,0 +1,83 @@
+{
+  "source_package_manifest_sha256": "80de8b0234bba52fb6904a3c7c4c2edf0ae989dc4668a58d45441723234f5d8a",
+  "source_predictions_sha256": "4d059b05e6b9e1cffd0f1e105f90399a104e71e453addba4a7727de4b25a09ee",
+  "analysis_script_sha256": "de852d822ce09a2c7e4baa95685add75c36969aa64daee508276a783f1e5aef7",
+  "numpy": "2.3.5",
+  "command": [
+    "scripts/analyze_digits_evidence.py",
+    "--package",
+    "results/imported_digits_2026-12-01/artifacts/digits_seed42_v1",
+    "--evaluation",
+    "results/imported_digits_2026-12-01/results/digits_seed42_lns8_001",
+    "--out",
+    "results/digits_research_analysis_2026-12-02"
+  ],
+  "training": {
+    "iterations": 400,
+    "initial_loss": 2.282216376698982,
+    "final_loss": 0.01948390086890152,
+    "loss_at_370": 0.020492525772643072,
+    "last30_net_decrease": 0.0010086249037415534,
+    "warnings": [
+      {
+        "category": "ConvergenceWarning",
+        "message": "Stochastic Optimizer: Maximum iterations (400) reached and the optimization hasn't converged yet."
+      }
+    ]
+  },
+  "fp32_correct": 434,
+  "prediction_comparison": [
+    {
+      "mode": "lns8_f4_fp32acc",
+      "samples": 450,
+      "correct": 435,
+      "accuracy": 0.9666666666666667,
+      "accuracy_change_pp": 0.22222222222222365,
+      "corrected_fp32_errors": 3,
+      "introduced_errors": 2,
+      "different_wrong_prediction": 1,
+      "changed_predictions": 6,
+      "median_fp32_margin_changed": 0.5091711282730103,
+      "median_fp32_margin_unchanged": 8.268660575151443
+    },
+    {
+      "mode": "lns8_f4_lns8acc",
+      "samples": 450,
+      "correct": 430,
+      "accuracy": 0.9555555555555556,
+      "accuracy_change_pp": -0.8888888888888835,
+      "corrected_fp32_errors": 3,
+      "introduced_errors": 7,
+      "different_wrong_prediction": 6,
+      "changed_predictions": 16,
+      "median_fp32_margin_changed": 1.1778834462165833,
+      "median_fp32_margin_unchanged": 8.341773837804794
+    },
+    {
+      "mode": "lns8_f8_fp32acc",
+      "samples": 450,
+      "correct": 434,
+      "accuracy": 0.9644444444444444,
+      "accuracy_change_pp": 0.0,
+      "corrected_fp32_errors": 1,
+      "introduced_errors": 1,
+      "different_wrong_prediction": 1,
+      "changed_predictions": 3,
+      "median_fp32_margin_changed": 0.4542034864425659,
+      "median_fp32_margin_unchanged": 8.203545331954956
+    },
+    {
+      "mode": "lns8_f8_lns8acc",
+      "samples": 450,
+      "correct": 434,
+      "accuracy": 0.9644444444444444,
+      "accuracy_change_pp": 0.0,
+      "corrected_fp32_errors": 2,
+      "introduced_errors": 2,
+      "different_wrong_prediction": 2,
+      "changed_predictions": 6,
+      "median_fp32_margin_changed": 0.9024773240089417,
+      "median_fp32_margin_unchanged": 8.268660575151443
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "package_path": "/Users/pranavsathyabodhakumsi/Documents/ChatGPT/Vortex GPGPU/results/imported_seeds43_44_2026-12-02/artifacts/digits_seed43_v1",
+  "package_hashes": {
+    "model.npz": "3b14b9a73070dd36201f1ba0e68ecf8f93c6aed7a2db528d443484411dee062a",
+    "data.npz": "381cb01835740671304ba1ff1c23a6ed4274b783bf6792e21958917a4cf22d0a",
+    "fp32_reference.npz": "9f8c35f03f1dce44dff0824f0153dabbe8d91981f34b39613d0d89e7d5addee5",
+    "manifest.json": "eb12722a045b19868fcf634395bcecc2443f01173e4a7be4e06146e3b580c0fd"
+  },
+  "reference_reproduced_exactly": true,
+  "host": "PRANAVs-MacBook-Air.local",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "numpy": "2.3.5",
+  "sample_count": 450,
+  "formats": [
+    {
+      "policy": "lns8-strict-underflow-v1",
+      "fractional_steps": 4,
+      "storage_bits": 8,
+      "minimum_nonzero": 1.52587890625e-05,
+      "maximum": 46340.95001184158,
+      "zero_code": 127,
+      "underflow_threshold": 7.62939453125e-06,
+      "underflow_rule": "strictly below half-minimum; equality retains minimum",
+      "encode_rounding": "nearest log code; ties-to-even at float64 geometric boundaries",
+      "zero_policy": "accept 127 and 255; emit positive zero 127",
+      "nonfinite_policy": "reject",
+      "scaling": "none",
+      "correction_lut_bytes": 762
+    },
+    {
+      "policy": "lns8-strict-underflow-v1",
+      "fractional_steps": 8,
+      "storage_bits": 8,
+      "minimum_nonzero": 0.00390625,
+      "maximum": 215.2694823049509,
+      "zero_code": 127,
+      "underflow_threshold": 0.001953125,
+      "underflow_rule": "strictly below half-minimum; equality retains minimum",
+      "encode_rounding": "nearest log code; ties-to-even at float64 geometric boundaries",
+      "zero_policy": "accept 127 and 255; emit positive zero 127",
+      "nonfinite_policy": "reject",
+      "scaling": "none",
+      "correction_lut_bytes": 762
+    }
+  ],
+  "source_sha256": {
+    "src/lns8_core/__init__.py": "9ba92484667bb1ebb5b6945a886337bafb7501720acabd48fa4a30a826903741",
+    "src/lns8_core/format.py": "ec1351842f0f506757dfa307eba5c7315f2a07e413998f697978ac09a838f157",
+    "src/lns8_core/inference.py": "c559d58a4ea30b27dce21a7284aad8de2f3c92814c9cb66b617d50980e9a25de",
+    "scripts/evaluate_shared_lns8.py": "26b586b786488e86241820ecb1bd32a57d889635bce5b1a253c375b2eca7ba67",
+    "scripts/train_shared_digits.py": "60d340786487ad76f8aa906e24d3305f7ab44b559034f6d8248be0b08c9b29dd"
+  },
+  "command": [
+    "scripts/evaluate_shared_lns8.py",
+    "--package",
+    "/Users/pranavsathyabodhakumsi/Documents/ChatGPT/Vortex GPGPU/results/imported_seeds43_44_2026-12-02/artifacts/digits_seed43_v1",
+    "--out",
+    "/Users/pranavsathyabodhakumsi/Documents/ChatGPT/Vortex GPGPU/results/digits_seed43_mac_verification_2026-12-02"
+  ],
+  "training_performed": false,
+  "limitation": "Single frozen model; no FP8 comparison, operator event counts, scaling, or performance measurement in this run"
+}
