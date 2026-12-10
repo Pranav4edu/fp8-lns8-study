@@ -1,0 +1,54 @@
+{
+  "package_path": "artifacts/digits_seed42_v1",
+  "package_hashes": {
+    "model.npz": "4079628e919741e59ea4d7fd5e9ff90359fe2688b3abaf738db1ea1a27b02352",
+    "data.npz": "381cb01835740671304ba1ff1c23a6ed4274b783bf6792e21958917a4cf22d0a",
+    "fp32_reference.npz": "5ca4e1cc7a781fc00bf7aab542b2de98d0a864b1204849859ad2404473fda9d8",
+    "manifest.json": "80de8b0234bba52fb6904a3c7c4c2edf0ae989dc4668a58d45441723234f5d8a"
+  },
+  "reference_reproduced_exactly": true,
+  "host": "vm",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "numpy": "2.5.3",
+  "sample_count": 450,
+  "format": {
+    "policy": "fp8-e4m3fn-rne-saturate-v1",
+    "format": "FP8 E4M3FN (OCP)",
+    "storage_bits": 8,
+    "exponent_bits": 4,
+    "mantissa_bits": 3,
+    "exponent_bias": 7,
+    "minimum_nonzero": 0.001953125,
+    "maximum": 448.0,
+    "rounding": "round to nearest, ties to even (encode, multiply, add)",
+    "overflow": "saturate to +/-448",
+    "subnormals": "supported (gradual underflow)",
+    "zero_policy": "x + (-x) = +0; decode emits +0 for both zero codes",
+    "nonfinite_policy": "reject on encode; NaN codes never produced",
+    "product_policy": "exact product rounded once to E4M3",
+    "adder": "src/fp8_core/adder.py fp8_add(saturate=True), tabulated for all 65,536 pairs",
+    "scaling": "none"
+  },
+  "modes": {
+    "fp8_e4m3_fp32acc": "fp32",
+    "fp8_e4m3_fp8acc": "fp8"
+  },
+  "source_sha256": {
+    "scripts/evaluate_shared_fp8.py": "547fd17d787758aec91d269fe1fe1fadeadedd729c84898689d7bc4c4ec3348c",
+    "scripts/train_shared_digits.py": "60d340786487ad76f8aa906e24d3305f7ab44b559034f6d8248be0b08c9b29dd",
+    "src/fp8_core/__init__.py": "654d629d98286fb0286e148a655753f580642c24a25a5af4784e63658e41e43f",
+    "src/fp8_core/adder.py": "cc64ccd476d99d81f351c05d120fc9db5d2837af45e3d57467d7def326fe34a0",
+    "src/fp8_core/format.py": "b6d1dc85c5a747259d36ea4076010efaadc97f8040dfbd98aaaa038a1f4c4ca7",
+    "src/fp8_core/inference.py": "75a08675915eaf402f1e3600999f3698c6f40469d2d4685ab08d2ce162ba8eea"
+  },
+  "command": [
+    "scripts/evaluate_shared_fp8.py",
+    "--package",
+    "artifacts/digits_seed42_v1",
+    "--out",
+    "tmp/digits_seed42_fp8_rerun_060037"
+  ],
+  "training_performed": false,
+  "limitation": "Single frozen model; FP8 products rounded to 8 bits before accumulation; no scaling; no performance measurement"
+}
