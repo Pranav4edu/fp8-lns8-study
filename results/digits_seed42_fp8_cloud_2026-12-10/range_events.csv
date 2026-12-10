@@ -1,0 +1,5 @@
+mode,layer,stage,operand_saturations,product_saturations,product_underflows,accumulator_saturations
+fp8_e4m3_fp32acc,0,hidden_relu,0,0,2697,0
+fp8_e4m3_fp32acc,1,logits,0,0,206,0
+fp8_e4m3_fp8acc,0,hidden_relu,0,0,2697,0
+fp8_e4m3_fp8acc,1,logits,0,0,183,0
