@@ -114,13 +114,15 @@ Ben owns FP8 E4M3FN operands with FP32 and full-FP8 accumulation. Use the same s
 - Reduction order, accumulator precision, bias precision/order, and activation quantization.
 - Any scaling policy; the current LNS8 runs use no scaling.
 
-The shared FP32 reference uses separate FP32 products and sequential left-to-right FP32 additions, then FP32 bias. ReLU follows the hidden layer. Current LNS8 products are restricted to eight bits before accumulation; FP32 products from decoded FP8 operands have a different intermediate-precision budget. Label this difference and agree on a controlled matched-product comparison.
+The shared FP32 reference uses separate FP32 products and sequential left-to-right FP32 additions, then FP32 bias. ReLU follows the hidden layer. Both current LNS8 and FP8 evaluators round products to eight bits before accumulation. A future comparison using FP32 products from decoded operands would have a different intermediate-precision budget and must be labeled separately.
 
 Report accuracy, disagreement with saved FP32 predictions, logit RMSE/normalized RMSE, and per-layer errors. Record package hashes, source revision/hash, configuration, and host/software environment with each run. See [the current evaluator](scripts/evaluate_shared_lns8.py) for the CSV schema and reference checks.
 
 ## Verified model results
 
-All rows use the same frozen seed-42 model and 450 test images. Normalized logit RMSE is a numerical-error ratio, not classification error.
+The first table uses the frozen seed-42 model and 450 test images; the following tables use the corresponding seed-43 and seed-44 packages. Normalized logit RMSE is a numerical-error ratio, not classification error.
+
+FP8 results are preliminary: the committed [seed-42 evidence](results/digits_seed42_fp8_cloud_2026-12-10/) comes from a cloud sandbox, and all three seeds' FP8 metrics were reproduced locally during PR review. Official FP8 evaluation on the shared RHEL host remains pending. Each local run verified the package checksums and reproduced the saved FP32 reference exactly.
 
 | Mode | Accuracy | Changed predictions vs FP32 | Normalized logit RMSE |
 | --- | ---: | ---: | ---: |
@@ -132,21 +134,23 @@ All rows use the same frozen seed-42 model and 450 test images. Normalized logit
 | FP8 + FP32 accumulation | 96.44% | 1 | 0.0448 |
 | FP8 + FP8 accumulation | 96.22% | 4 | 0.1295 |
 
-FP8 Seed 43
+### FP8 seed 43
+
 | Mode | Accuracy | Changed predictions | Normalized logit RMSE |
 | --- | ---: | ---: | ---: |
 | FP32 | 96.44% | 0 | 0 |
 | FP8 + FP32 accumulation | 96.67% | 1 | 0.0470 |
 | FP8 + FP8 accumulation | 95.33% | 10 | 0.1410 |
 
-FP8 Seed 44
+### FP8 seed 44
+
 | Mode | Accuracy | Changed predictions | Normalized logit RMSE |
 | --- | ---: | ---: | ---: |
-| FP32 | 96.44% | 0 | 0 |
+| FP32 | 96.67% | 0 | 0 |
 | FP8 + FP32 accumulation | 96.22% | 3 | 0.0509 |
 | FP8 + FP8 accumulation | 95.11% | 10 | 0.1393 |
 
-F=8 preserves aggregate FP32 accuracy on this checkpoint while changing some predictions. F=4 mixed precision gets one additional example right; this does not establish superiority. Findings are limited to one seed, one small dataset, and a model with a training convergence warning. No FP8 comparison has been completed for this checkpoint.
+On seed 42, full F=8 preserves aggregate FP32 accuracy while changing some predictions. F=4 mixed precision gets one additional example right; this does not establish superiority. Findings remain limited to one small dataset and three models with training convergence warnings. Preliminary FP8 comparisons are shown above; they do not establish a hardware performance or energy advantage.
 
 ## Code, evidence, and documentation
 
@@ -173,13 +177,11 @@ use this README and the dated progress log for current completion status.
 
 ## Next experiments and boundaries
 
-1. Ben evaluates FP8 using the published seed-42 package; jointly review matched numerical policies.
-
-
-3. Complete the seven-mode comparison on the published seeds 42, 43, and 44; the four LNS8 modes are already evaluated for each.
-4. Hold bias precision fixed to isolate accumulator precision; range-event diagnostics are complete. Investigate product precision/scaling in separate controlled experiments.
-5. Extend the validated pipeline to Fashion-MNIST (784 -> 128 -> ReLU -> 10).
-6. Benchmark conversions, multiplication, addition, and complete accumulation paths on the same RHEL host.
+1. Run both FP8 modes on the shared RHEL host using the published packages; jointly review matched numerical policies.
+2. Complete the official seven-mode comparison on the published seeds 42, 43, and 44; the four LNS8 modes are already evaluated on RHEL for each.
+3. Hold bias precision fixed to isolate accumulator precision; range-event diagnostics are complete. Investigate product precision/scaling in separate controlled experiments.
+4. Extend the validated pipeline to Fashion-MNIST (784 -> 128 -> ReLU -> 10).
+5. Benchmark conversions, multiplication, addition, and complete accumulation paths on the same RHEL host.
 
 Use a new package version for any model change; never overwrite a published checkpoint. Vortex RTL, SimX integration, FPGA synthesis, and compiler development remain outside this initial software study. The older expanded `FP8_LNS8_Study` package and its historical checkpoints have not been recovered; their reported results remain distinct from the new verified baseline above.
 
