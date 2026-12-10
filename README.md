@@ -52,8 +52,6 @@ Per-layer LNS8 range diagnostics are now verified on RHEL for all three seeds. N
 
 These are software numerical results. They do not measure GPU speed, hardware area, or energy.
 
-## Ben: start here
-
 ### 1. Get the repository and shared package
 
 Clone this private repository using your authenticated GitHub account, or pull its latest `main` if already cloned:
@@ -131,6 +129,22 @@ All rows use the same frozen seed-42 model and 450 test images. Normalized logit
 | LNS8 F=4 + LNS8 accumulation | 95.56% | 16 | 0.235377 |
 | LNS8 F=8 + FP32 accumulation | 96.44% | 3 | 0.040328 |
 | LNS8 F=8 + LNS8 accumulation | 96.44% | 6 | 0.117611 |
+| FP8 + FP32 accumulation | 96.44% | 1 | 0.0448 |
+| FP8 + FP8 accumulation | 96.22% | 4 | 0.1295 |
+
+FP8 Seed 43
+| Mode | Accuracy | Changed predictions | Normalized logit RMSE |
+| --- | ---: | ---: | ---: |
+| FP32 | 96.44% | 0 | 0 |
+| FP8 + FP32 accumulation | 96.67% | 1 | 0.0470 |
+| FP8 + FP8 accumulation | 95.33% | 10 | 0.1410 |
+
+FP8 Seed 44
+| Mode | Accuracy | Changed predictions | Normalized logit RMSE |
+| --- | ---: | ---: | ---: |
+| FP32 | 96.44% | 0 | 0 |
+| FP8 + FP32 accumulation | 96.22% | 3 | 0.0509 |
+| FP8 + FP8 accumulation | 95.11% | 10 | 0.1393 |
 
 F=8 preserves aggregate FP32 accuracy on this checkpoint while changing some predictions. F=4 mixed precision gets one additional example right; this does not establish superiority. Findings are limited to one seed, one small dataset, and a model with a training convergence warning. No FP8 comparison has been completed for this checkpoint.
 
@@ -160,10 +174,12 @@ use this README and the dated progress log for current completion status.
 ## Next experiments and boundaries
 
 1. Ben evaluates FP8 using the published seed-42 package; jointly review matched numerical policies.
-2. Complete the seven-mode comparison on the published seeds 42, 43, and 44; the four LNS8 modes are already evaluated for each.
-3. Hold bias precision fixed to isolate accumulator precision; range-event diagnostics are complete. Investigate product precision/scaling in separate controlled experiments.
-4. Extend the validated pipeline to Fashion-MNIST (784 -> 128 -> ReLU -> 10).
-5. Benchmark conversions, multiplication, addition, and complete accumulation paths on the same RHEL host.
+
+
+3. Complete the seven-mode comparison on the published seeds 42, 43, and 44; the four LNS8 modes are already evaluated for each.
+4. Hold bias precision fixed to isolate accumulator precision; range-event diagnostics are complete. Investigate product precision/scaling in separate controlled experiments.
+5. Extend the validated pipeline to Fashion-MNIST (784 -> 128 -> ReLU -> 10).
+6. Benchmark conversions, multiplication, addition, and complete accumulation paths on the same RHEL host.
 
 Use a new package version for any model change; never overwrite a published checkpoint. Vortex RTL, SimX integration, FPGA synthesis, and compiler development remain outside this initial software study. The older expanded `FP8_LNS8_Study` package and its historical checkpoints have not been recovered; their reported results remain distinct from the new verified baseline above.
 
