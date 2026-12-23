@@ -6,6 +6,21 @@ Can experimental LNS8 preserve useful neural-network inference accuracy, and doe
 
 **Ownership: Ben = FP8; Pranav = LNS8. Both evaluate identical frozen FP32 weights and test data.** Official comparisons use the shared RHEL host `engnx03a.utdallas.edu`.
 
+## Standalone LNS8 hardware exploration — December 23, 2026
+
+A separate [SKY130A RTL and physical-design prototype](hardware/lns8_sky130/)
+implements encoded multiplication, addition and subtraction with registered
+benchmark wrappers. The standalone combinational ALU passed all 196,608
+encoded arithmetic comparisons against its own reference. The three
+physical-design runs reported zero Magic DRC and LVS errors; only the
+multiplier met the modeled 10 ns setup/hold target.
+
+This exploration uses an experimental F=8 encoding and **is not bit-compatible
+with the software study's numerical contract** (different zero-code and
+underflow policies). It does not change the frozen-model results, demonstrate
+FP8-versus-LNS8 hardware superiority, or constitute fabricated silicon.
+[Physical results and limitations](hardware/lns8_sky130/PHYSICAL_README.md).
+
 ## Latest update — December 10, 2026
 
 Ben's FP8 E4M3FN implementation, frozen-model evaluator, tests, and seed-42
